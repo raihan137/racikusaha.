@@ -16,7 +16,7 @@ FROM php:8.3-apache
 WORKDIR /var/www/html
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libicu-dev libzip-dev unzip git \
+    libicu-dev libzip-dev libonig-dev unzip git \
     && docker-php-ext-install pdo_mysql mbstring bcmath intl opcache \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
